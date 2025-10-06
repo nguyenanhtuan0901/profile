@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tổng Quan Ưu Đãi TikTok Q4 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: Ứng dụng được thiết kế theo cấu trúc dashboard với các tab điều hướng rõ ràng cho từng nhóm chương trình chính (Khách hàng mới, Thương hiệu, TikTok Shop, Performance). Cấu trúc này giúp người dùng nhanh chóng tìm thấy thông tin liên quan đến nhu cầu của họ thay vì phải đọc qua một tài liệu dài. Điểm nhấn tương tác là công cụ tính toán tín dụng cho chương trình "Khách hàng mới", cho phép người dùng nhập chi tiêu dự kiến để xem ưu đãi tiềm năng, biến thông tin tĩnh thành một công cụ lập kế hoạch hữu ích. Luồng người dùng bắt đầu từ tổng quan, sau đó đi sâu vào các danh mục cụ thể, giúp việc tiêu thụ thông tin phức tạp trở nên dễ dàng và có định hướng. -->
+    <!-- Visualization & Content Choices: 1. Chương trình Khách hàng mới (Net New) -> Mục tiêu: Thông báo & Tính toán -> Trình bày: Biểu đồ cột tương tác (Chart.js) và Công cụ tính toán (JS) -> Tương tác: Người dùng nhập chi tiêu, biểu đồ làm nổi bật bậc ưu đãi và công cụ hiển thị tín dụng ước tính -> Lý do: Đơn giản hóa cấu trúc ưu đãi theo bậc và cung cấp giá trị cá nhân hóa ngay lập tức. 2. Chương trình Tăng trưởng (Consideration, Branding QoQ) -> Mục tiêu: So sánh -> Trình bày: Thẻ thông tin (HTML/Tailwind) và bảng chi tiết -> Tương tác: Nhấp để xem chi tiết các bậc tăng trưởng -> Lý do: Trình bày rõ ràng các điều kiện và phần thưởng tương ứng. 3. Các chương trình khác (Topview, TTS, Smart+) -> Mục tiêu: Thông báo -> Trình bày: Các thẻ thông tin được cấu trúc rõ ràng -> Tương tác: Điều hướng qua các tab -> Lý do: Cung cấp thông tin chi tiết một cách ngăn nắp, dễ tìm kiếm. Tất cả đều sử dụng Canvas cho biểu đồ, không dùng SVG/Mermaid. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link.active {
+            border-bottom-color: #1d4ed8;
+            color: #1d4ed8;
+            font-weight: 600;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900">Tổng Hợp Chương Trình Ưu Đãi Doanh Nghiệp</h1>
+            <p class="text-lg text-gray-600 mt-2">Quý 4/2025 (01/10/2025 - 31/12/2025)</p>
+        </header>
+
+        <nav class="flex flex-wrap justify-center border-b border-gray-200 mb-8">
+            <button data-target="overview" class="nav-link active py-4 px-4 sm:px-6 text-sm sm:text-base font-medium text-gray-500 hover:text-blue-700">Tổng Quan</button>
+            <button data-target="new-clients" class="nav-link py-4 px-4 sm:px-6 text-sm sm:text-base font-medium text-gray-500 hover:text-blue-700">Khách Hàng Mới</button>
+            <button data-target="branding-ads" class="nav-link py-4 px-4 sm:px-6 text-sm sm:text-base font-medium text-gray-500 hover:text-blue-700">Quảng Cáo Thương Hiệu</button>
+            <button data-target="tts-ads" class="nav-link py-4 px-4 sm:px-6 text-sm sm:text-base font-medium text-gray-500 hover:text-blue-700">TikTok Shop Ads</button>
+            <button data-target="performance-ads" class="nav-link py-4 px-4 sm:px-6 text-sm sm:text-base font-medium text-gray-500 hover:text-blue-700">Performance & Smart+</button>
+        </nav>
+
+        <main>
+            <section id="overview" class="content-section active">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h2 class="text-2xl font-bold mb-4">Chào mừng đến với chương trình ưu đãi Q4/2025!</h2>
+                    <p class="mb-4">Đây là trang tổng quan các chương trình khuyến khích dành cho khách hàng doanh nghiệp của TikTok. Mục tiêu của chúng tôi là hỗ trợ sự tăng trưởng và tối ưu hóa hiệu quả quảng cáo của bạn trên nền tảng. Hãy sử dụng các tab điều hướng ở trên để khám phá chi tiết từng chương trình, từ các ưu đãi hấp dẫn cho khách hàng mới đến các phần thưởng cho việc tăng trưởng chi tiêu quảng cáo thương hiệu và TikTok Shop.</p>
+                    <div class="grid md:grid-cols-2 gap-6 mt-6">
+                        <div class="bg-blue-50 border border-blue-200 p-6 rounded-lg">
+                            <h3 class="font-bold text-lg text-blue-800">Dành cho Khách hàng mới</h3>
+                            <p class="mt-2 text-gray-700">Nhận tín dụng quảng cáo lên đến <span class="font-bold">60%</span> trên chi tiêu trong 30 ngày đầu tiên, tối đa <span class="font-bold">$50,000</span>. Một khởi đầu mạnh mẽ cho các thương hiệu lần đầu tiên đến với TikTok.</p>
+                        </div>
+                        <div class="bg-green-50 border border-green-200 p-6 rounded-lg">
+                            <h3 class="font-bold text-lg text-green-800">Tăng trưởng Thương hiệu</h3>
+                            <p class="mt-2 text-gray-700">Thúc đẩy chi tiêu quảng cáo thương hiệu (Branding Ads) so với quý trước để nhận tín dụng lên đến <span class="font-bold">20%</span>, giới hạn <span class="font-bold">$50,000</span>.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="new-clients" class="content-section">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h2 class="text-2xl font-bold mb-4">Chương trình cho Khách hàng mới</h2>
+                    <p class="mb-6">Các ưu đãi này được thiết kế để chào đón và hỗ trợ các doanh nghiệp mới tham gia hoặc tăng cường sự hiện diện trên TikTok. Khám phá các cơ hội nhận tín dụng quảng cáo đáng kể khi bạn bắt đầu hành trình quảng cáo hoặc chuyển đổi từ phân khúc SMB.</p>
+                    
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="text-xl font-semibold text-blue-800">1. Net New - Khách hàng/Thương hiệu hoàn toàn mới</h3>
+                            <p class="mt-2 mb-4">Nhận tín dụng quảng cáo lên đến 60% trên tổng chi tiêu trong 30 ngày đầu tiên. Đây là cơ hội tuyệt vời để tối đa hóa ngân sách ban đầu của bạn.</p>
+                            
+                            <div class="bg-gray-50 p-6 rounded-lg border">
+                                <h4 class="font-semibold mb-4">Công cụ tính tín dụng ước tính</h4>
+                                <div class="grid sm:grid-cols-3 gap-4 items-end">
+                                    <div>
+                                        <label for="totalSpend" class="block text-sm font-medium text-gray-700">Tổng chi tiêu 30 ngày đầu ($)</label>
+                                        <input type="number" id="totalSpend" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" placeholder="e.g., 20000">
+                                    </div>
+                                    <div>
+                                        <label for="liveSpend" class="block text-sm font-medium text-gray-700">Trong đó, chi tiêu Live GMV Max ($)</label>
+                                        <input type="number" id="liveSpend" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" placeholder="e.g., 2000">
+                                    </div>
+                                    <button id="calculateCreditBtn" class="w-full sm:w-auto bg-blue-600 text-white font-semibold py-2 px-4 rounded-md hover:bg-blue-700 transition">Tính toán</button>
+                                </div>
+                                <div id="creditResult" class="mt-4 text-lg font-bold text-green-600"></div>
+                            </div>
+
+                            <div class="mt-6">
+                                <div class="chart-container">
+                                    <canvas id="netNewChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-t pt-8">
+                             <h3 class="text-xl font-semibold text-blue-800">2. SMB Graduates - Khách hàng chuyển từ SMB</h3>
+                             <p class="mt-2">Dành cho các khách hàng chuyển từ SMB lên ENT trong quý này. Nhận tín dụng dựa trên mức tăng trưởng chi tiêu so với Q3/2025.</p>
+                             <ul class="list-disc list-inside mt-4 space-y-2 bg-gray-50 p-4 rounded-md">
+                                 <li>Tăng trưởng <span class="font-semibold">&ge;15%</span>: Nhận <span class="font-semibold">10%</span> tín dụng.</li>
+                                 <li>Tăng trưởng <span class="font-semibold">&ge;25%</span>: Nhận <span class="font-semibold">15%</span> tín dụng.</li>
+                                 <li>Tăng trưởng <span class="font-semibold">&ge;40%</span>: Nhận <span class="font-semibold">20%</span> tín dụng.</li>
+                                 <li class="font-bold">Mức ưu đãi tối đa: $50,000 / khách hàng.</li>
+                             </ul>
+                        </div>
+                        
+                        <div class="border-t pt-8">
+                             <h3 class="text-xl font-semibold text-blue-800">3. New App Ads - Quảng cáo ứng dụng mới</h3>
+                             <p class="mt-2">Dành cho các ứng dụng chưa chi tiêu quảng cáo trong Q1-Q3/2025.</p>
+                             <div class="mt-4 bg-gray-50 p-4 rounded-md border">
+                                <p class="text-lg font-bold text-blue-700">Ưu đãi: 100% doanh thu ứng dụng trong Q4.</p>
+                                <p class="font-semibold">Mức ưu đãi tối đa: $5,000 / App ID.</p>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="branding-ads" class="content-section">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h2 class="text-2xl font-bold mb-4">Chương trình cho Quảng cáo Thương hiệu</h2>
+                    <p class="mb-6">Thúc đẩy nhận diện và cân nhắc thương hiệu với các chương trình ưu đãi đặc biệt cho Topview, Consideration Ads và tăng trưởng chi tiêu branding nói chung. Đây là cơ hội để gia tăng tầm ảnh hưởng của thương hiệu bạn trên TikTok.</p>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-gray-50 p-6 rounded-lg border">
+                            <h3 class="font-semibold text-lg">Consideration Ads (C-ads)</h3>
+                            <p class="mt-2 text-sm">Nhận tín dụng dựa trên chi tiêu C-ads tăng thêm trong Q4 so với Q3.</p>
+                            <p class="mt-4 text-2xl font-bold text-green-600">Lên đến 35%</p>
+                            <p class="text-sm font-semibold">Tối đa $40,000/ID TTMS</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg border">
+                            <h3 class="font-semibold text-lg">Topview Program</h3>
+                            <p class="mt-2 text-sm">Ưu đãi cho cả khách hàng mới và cũ. Mua 3 lần trong tháng có thể giảm đến 20%.</p>
+                            <p class="mt-4 text-2xl font-bold text-green-600">Giảm đến 20%</p>
+                             <p class="text-sm font-semibold">Hoặc tặng thêm lượt hiển thị</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg border">
+                            <h3 class="font-semibold text-lg">Tăng trưởng Branding QoQ</h3>
+                            <p class="mt-2 text-sm">Tăng trưởng tổng chi tiêu branding Q4 so với Q3 để nhận tín dụng.</p>
+                            <p class="mt-4 text-2xl font-bold text-green-600">Lên đến 20%</p>
+                            <p class="text-sm font-semibold">Tối đa $50,000/khách hàng</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tts-ads" class="content-section">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h2 class="text-2xl font-bold mb-4">Chương trình TikTok Shop Ads (GMV Max)</h2>
+                    <p class="mb-6">Tối ưu hóa doanh thu từ TikTok Shop với các chương trình ưu đãi tập trung vào Live GMV Max và các chiến dịch giữa tháng. Các chương trình này được thiết kế để khuyến khích sự tăng trưởng doanh thu đều đặn và bùng nổ trong các ngày sale lớn.</p>
+                     <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-gray-50 p-6 rounded-lg border">
+                            <h3 class="font-semibold text-lg">Live GMV Max</h3>
+                            <p class="mt-2 text-sm">Đạt mục tiêu tăng trưởng doanh thu Live hàng tháng (MoM) để nhận tín dụng trên phần doanh thu tăng thêm.</p>
+                            <p class="mt-4 text-2xl font-bold text-green-600">20% tín dụng</p>
+                            <p class="text-sm font-semibold">Tối đa $10,500/quý nếu đạt KPI 3 tháng</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg border">
+                            <h3 class="font-semibold text-lg">Shop Ads Mid-Month</h3>
+                            <p class="mt-2 text-sm">Tăng chi tiêu vào các ngày 14-15 hàng tháng so với ngày thường để nhận tín dụng.</p>
+                            <p class="mt-4 text-2xl font-bold text-green-600">Lên đến 30%</p>
+                             <p class="text-sm font-semibold">Tối đa $3,000/shop cho Tier 1</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="performance-ads" class="content-section">
+                 <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h2 class="text-2xl font-bold mb-4">Chương trình Performance & Smart+ Ads</h2>
+                    <p class="mb-6">Dành cho các nhà quảng cáo muốn thử nghiệm hoặc đẩy mạnh các chiến dịch Performance và Smart+. Chương trình cung cấp tín dụng 1:1 cho chi tiêu ban đầu, giúp giảm rủi ro và khuyến khích việc áp dụng các công nghệ quảng cáo mới.</p>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-gray-50 p-6 rounded-lg border">
+                            <h3 class="font-semibold text-lg">Test thử Performance/Smart+</h3>
+                            <p class="mt-2 text-sm">Dành cho khách hàng chưa chạy hoặc có chi tiêu thấp cho các mục tiêu được hỗ trợ trong 3 tháng gần nhất.</p>
+                            <p class="mt-4 text-2xl font-bold text-green-600">Tín dụng 1:1</p>
+                            <p class="text-sm font-semibold">Chi tiêu tối thiểu $1,500, tối đa $5,000</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg border">
+                            <h3 class="font-semibold text-lg">Smart+ Web</h3>
+                            <p class="mt-2 text-sm">Khách hàng tăng chi tiêu và tỷ lệ thâm nhập Smart+ Web so với Q3 để nhận 20% tín dụng trên tổng chi tiêu Smart+ Web.</p>
+                            <p class="mt-4 text-2xl font-bold text-green-600">20% tín dụng</p>
+                            <p class="text-sm font-semibold">Thưởng thêm 1.1x nếu chạy Smart+ Catalog</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const contentSections = document.querySelectorAll('.content-section');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    const target = link.dataset.target;
+
+                    navLinks.forEach(navLink => navLink.classList.remove('active'));
+                    link.classList.add('active');
+
+                    contentSections.forEach(section => {
+                        if (section.id === target) {
+                            section.classList.add('active');
+                        } else {
+                            section.classList.remove('active');
+                        }
+                    });
+                });
+            });
+
+            const netNewData = {
+                labels: ['> $3,500', '> $10,000', '> $15,000'],
+                datasets: [
+                    {
+                        label: 'Tín dụng cơ sở (%)',
+                        data: [30, 35, 40],
+                        backgroundColor: 'rgba(59, 130, 246, 0.5)',
+                        borderColor: 'rgba(59, 130, 246, 1)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Bonus Live Ads (%)',
+                        data: [20, 20, 20],
+                        backgroundColor: 'rgba(22, 163, 74, 0.5)',
+                        borderColor: 'rgba(22, 163, 74, 1)',
+                        borderWidth: 1
+                    }
+                ]
+            };
+
+            const netNewConfig = {
+                type: 'bar',
+                data: netNewData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Các bậc ưu đãi cho Khách hàng mới (Net New)'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += context.parsed.y + '%';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            stacked: true,
+                        },
+                        y: {
+                            stacked: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%'
+                                }
+                            },
+                            title: {
+                                display: true,
+                                text: 'Tỷ lệ tín dụng (%)'
+                            }
+                        }
+                    }
+                }
+            };
+            
+            const netNewChartCanvas = document.getElementById('netNewChart');
+            if (netNewChartCanvas) {
+                new Chart(netNewChartCanvas, netNewConfig);
+            }
+
+            const calculateBtn = document.getElementById('calculateCreditBtn');
+            const totalSpendInput = document.getElementById('totalSpend');
+            const liveSpendInput = document.getElementById('liveSpend');
+            const resultDiv = document.getElementById('creditResult');
+
+            calculateBtn.addEventListener('click', () => {
+                const totalSpend = parseFloat(totalSpendInput.value) || 0;
+                const liveSpend = parseFloat(liveSpendInput.value) || 0;
+
+                if (totalSpend <= 0) {
+                    resultDiv.textContent = 'Vui lòng nhập tổng chi tiêu.';
+                    resultDiv.className = 'mt-4 text-lg font-bold text-red-600';
+                    return;
+                }
+
+                let basePercent = 0;
+                if (totalSpend >= 15000) {
+                    basePercent = 0.40;
+                } else if (totalSpend >= 10000) {
+                    basePercent = 0.35;
+                } else if (totalSpend >= 3500) {
+                    basePercent = 0.30;
+                }
+
+                let bonusPercent = 0;
+                if (totalSpend > 0 && (liveSpend / totalSpend) > 0.10) {
+                    bonusPercent = 0.20;
+                }
+
+                const totalPercent = basePercent + bonusPercent;
+                let creditAmount = totalSpend * totalPercent;
+                
+                const incentiveCap = 50000;
+                creditAmount = Math.min(creditAmount, incentiveCap);
+
+                resultDiv.innerHTML = `
+                    Tín dụng cơ sở: ${basePercent * 100}%<br>
+                    Bonus Live Ads: ${bonusPercent * 100}%<br>
+                    Tổng tín dụng ước tính: <span class="text-2xl">${creditAmount.toLocaleString('en-US', { style: 'currency', currency: 'USD' })}</span>
+                    (Tối đa $50,000)
+                `;
+                resultDiv.className = 'mt-4 space-y-1 font-bold text-green-600';
+            });
+        });
+    </script>
+</body>
+</html>
